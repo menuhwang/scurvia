@@ -269,6 +269,7 @@ body.menu-closed .sidebar {
 }
 
 .chart {
+  position: relative;
   flex: 1;
   min-width: 0;
   min-height: 0;
@@ -283,8 +284,142 @@ body.menu-closed .sidebar {
   line-height: 1.7;
 }
 
-.uplot .u-legend {
+/* 그래프 위에 뜨는 범례 */
+.legend {
+  position: absolute;
+  top: 14px;
+  left: 76px;
+  z-index: 2;
+  min-width: 210px;
+  max-width: min(340px, 60%);
+  max-height: calc(100% - 60px);
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.lg-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  font: inherit;
   font-size: 14px;
+  color: #6b7280;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lg-time {
+  flex: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-caret {
+  transition: transform 0.2s;
+}
+
+.legend.collapsed .lg-caret {
+  transform: rotate(-90deg);
+}
+
+.legend.collapsed .lg-seg,
+.legend.collapsed .lg-rows {
+  display: none;
+}
+
+.lg-seg {
+  display: flex;
+  margin: 0 10px 6px;
+  border: 1px solid #d1d5db;
+  border-radius: 9px;
+  overflow: hidden;
+  flex: none;
+}
+
+.lg-seg button {
+  flex: 1;
+  min-height: 36px;
+  border: 0;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+  color: #374151;
+  cursor: pointer;
+}
+
+.lg-seg button[aria-pressed='true'] {
+  background: #2563eb;
+  color: #fff;
+}
+
+.lg-rows {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 6px 6px;
+}
+
+.lg-row {
+  --c: #2563eb;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  color: #111827;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lg-row:active,
+.lg-row.on {
+  background: #f3f4f6;
+}
+
+.lg-row.dim {
+  opacity: 0.4;
+}
+
+.lg-swatch {
+  flex: none;
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--c);
+}
+
+.lg-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lg-value {
+  font-variant-numeric: tabular-nums;
+  color: #374151;
+}
+
+.lg-range {
+  flex-basis: 100%;
+  padding-left: 22px;
+  font-size: 12px;
+  color: #6b7280;
+  font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {

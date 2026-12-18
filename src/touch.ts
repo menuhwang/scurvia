@@ -10,7 +10,13 @@ interface NavHandlers {
   setX: (r: Range) => void;
   /** 이동·확대가 넘어가지 못하는 전체 데이터 범위 */
   bounds: () => Range;
+  /** 움직이지 않고 짧게 탭(클릭)했을 때 그 위치(그래프 영역 기준 px) */
+  onTap?: (px: number) => void;
 }
+
+/** 이보다 적게 움직이고 이보다 짧게 누르면 탭으로 본다. */
+const TAP_MOVE_PX = 8;
+const TAP_MS = 400;
 
 /** 전체 범위의 이 비율보다 더 좁게는 확대하지 않는다. */
 const MIN_SPAN_RATIO = 1e-6;
@@ -71,6 +77,19 @@ export function attachTouchNavigation(u: uPlot, h: NavHandlers): () => void {
     }
   };
 
+  // ---- 탭 감지 ----
+  let tap: { x: number; y: number; t: number } | null = null;
+  const tapStart = (x: number, y: number) => {
+    tap = { x, y, t: performance.now() };
+  };
+  const tapMove = (x: number, y: number) => {
+    if (tap && Math.hypot(x - tap.x, y - tap.y) > TAP_MOVE_PX) tap = null;
+  };
+  const tapEnd = (clientX: number) => {
+    if (tap && performance.now() - tap.t < TAP_MS) h.onTap?.(localX(clientX));
+    tap = null;
+  };
+
   // ---- 터치 ----
   const touchPxs = (e: TouchEvent) => {
     const list = Array.from(e.touches).slice(0, 2).map((t) => localX(t.clientX));
@@ -78,16 +97,23 @@ export function attachTouchNavigation(u: uPlot, h: NavHandlers): () => void {
   };
   const onTouchStart = (e: TouchEvent) => {
     e.preventDefault();
+    if (e.touches.length === 1) tapStart(e.touches[0].clientX, e.touches[0].clientY);
+    else tap = null;
     begin(touchPxs(e));
   };
   const onTouchMove = (e: TouchEvent) => {
     e.preventDefault();
+    if (e.touches.length === 1) tapMove(e.touches[0].clientX, e.touches[0].clientY);
+    else tap = null;
     const pxs = touchPxs(e);
     // 손가락 수가 바뀌면 기준을 다시 잡는다.
     if (pxs.length !== anchors.length) begin(pxs);
     else move(pxs);
   };
   const onTouchEnd = (e: TouchEvent) => {
+    if (e.type === 'touchend' && e.touches.length === 0 && e.changedTouches.length === 1) {
+      tapEnd(e.changedTouches[0].clientX);
+    } else tap = null;
     // 남은 손가락이 있으면 그 손가락으로 계속 이동한다.
     begin(touchPxs(e));
   };
@@ -97,12 +123,16 @@ export function attachTouchNavigation(u: uPlot, h: NavHandlers): () => void {
   const onMouseDown = (e: MouseEvent) => {
     if (e.button !== 0) return;
     mouseDown = true;
+    tapStart(e.clientX, e.clientY);
     begin([localX(e.clientX)]);
   };
   const onMouseMove = (e: MouseEvent) => {
-    if (mouseDown) move([localX(e.clientX)]);
+    if (!mouseDown) return;
+    tapMove(e.clientX, e.clientY);
+    move([localX(e.clientX)]);
   };
-  const onMouseUp = () => {
+  const onMouseUp = (e: MouseEvent) => {
+    if (mouseDown) tapEnd(e.clientX);
     mouseDown = false;
   };
   const onWheel = (e: WheelEvent) => {
