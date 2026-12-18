@@ -27,9 +27,8 @@ body {
 .toolbar {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
   gap: 10px;
-  padding: 10px 14px;
+  padding: 8px 12px;
   border-bottom: 1px solid #e5e7eb;
 }
 
@@ -43,7 +42,7 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  max-width: 40vw;
+  min-width: 0;
 }
 
 /* 손가락으로 누르기 쉽게 최소 44px 높이 */
@@ -75,12 +74,89 @@ body {
   color: #fff;
 }
 
+.btn.primary.wide {
+  width: 100%;
+  justify-content: center;
+}
+
+.btn.menu {
+  width: 44px;
+  padding: 0;
+  justify-content: center;
+  flex: none;
+}
+
+.btn.menu[aria-expanded='true'] {
+  background: #e8efff;
+  border-color: #bfd2ff;
+  color: #2563eb;
+}
+
+/* 본문: 왼쪽 메뉴 + 그래프 */
+.layout {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.sidebar {
+  width: 260px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #e5e7eb;
+  background: #fafbfc;
+  overflow: hidden;
+  transition: margin-left 0.25s ease;
+}
+
+/* 닫으면 왼쪽으로 밀어 넣고 그래프가 전체 너비를 쓴다 */
+body.menu-closed .sidebar {
+  margin-left: -261px;
+}
+
+.side-sec {
+  padding: 14px 14px 6px;
+}
+
+.side-sec[hidden] {
+  display: none;
+}
+
+.side-sec h2 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.side-sec h2 span {
+  font-weight: 400;
+}
+
+.file-info {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: #374151;
+  word-break: break-all;
+}
+
+.file-info small {
+  display: block;
+  color: #6b7280;
+}
+
+.file-info[hidden] {
+  display: none;
+}
+
 .time-select {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 15px;
-  color: #4b5563;
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #6b7280;
 }
 
 .time-select[hidden] {
@@ -88,54 +164,113 @@ body {
 }
 
 .time-select select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
   min-height: 44px;
   font-size: 16px;
   border-radius: 10px;
   border: 1px solid #d1d5db;
   padding: 0 10px;
   background: #fff;
-  max-width: 30vw;
 }
 
-.channels {
+.bulk {
   display: flex;
-  gap: 8px;
-  padding: 8px 14px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  border-bottom: 1px solid #e5e7eb;
+  gap: 6px;
 }
 
-.channels:empty {
-  display: none;
-}
-
-.chip {
-  --c: #2563eb;
-  flex: none;
+.bulk button {
+  flex: 1;
   min-height: 40px;
-  padding: 0 14px;
-  border-radius: 999px;
-  border: 2px solid var(--c);
-  background: #fff;
-  color: var(--c);
   font: inherit;
-  font-size: 15px;
+  font-size: 14px;
+  color: inherit;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
   cursor: pointer;
 }
 
-.chip[aria-pressed='true'] {
+.bulk button:active {
+  background: #e5e7eb;
+}
+
+.channels {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 8px 12px;
+}
+
+.ch {
+  --c: #2563eb;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  color: #9ca3af;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ch:active {
+  background: #eef0f3;
+}
+
+.ch .sw {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 2px solid var(--c);
+}
+
+.ch .nm {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ch .ck {
+  width: 22px;
+  text-align: center;
+  color: var(--c);
+  font-weight: 700;
+  visibility: hidden;
+}
+
+.ch[aria-pressed='true'] {
+  color: #111827;
+}
+
+.ch[aria-pressed='true'] .sw {
   background: var(--c);
-  color: #fff;
+}
+
+.ch[aria-pressed='true'] .ck {
+  visibility: visible;
 }
 
 .hint {
+  display: block;
+  padding: 0 10px;
   color: #6b7280;
   font-size: 15px;
 }
 
 .chart {
   flex: 1;
+  min-width: 0;
   min-height: 0;
   padding: 8px 8px 0;
   overflow: hidden;
@@ -150,4 +285,10 @@ body {
 
 .uplot .u-legend {
   font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar {
+    transition: none;
+  }
 }

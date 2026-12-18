@@ -9,21 +9,39 @@
   </head>
   <body>
     <header class="toolbar">
-      <label class="btn primary" for="file-input">CSV 열기</label>
-      <input id="file-input" type="file" accept=".csv,text/csv,text/plain" hidden />
+      <button id="btn-menu" class="btn menu" type="button" aria-expanded="true" aria-controls="sidebar" aria-label="메뉴 열기/닫기">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      </button>
       <span id="file-name" class="file-name">파일을 선택하세요</span>
       <span class="spacer"></span>
-      <label class="time-select" hidden>
-        시간 열
-        <select id="time-column"></select>
-      </label>
       <button id="btn-reset" class="btn" type="button" disabled>전체 보기</button>
       <button id="btn-fit-y" class="btn" type="button" disabled>Y축 맞춤</button>
     </header>
-    <nav id="channels" class="channels" aria-label="채널 선택"></nav>
-    <main id="chart" class="chart">
-      <p class="empty">CSV 파일을 열면 그래프가 여기에 표시됩니다.<br />두 손가락으로 확대·축소, 한 손가락으로 좌우 이동합니다.</p>
-    </main>
+    <div class="layout">
+      <aside id="sidebar" class="sidebar" aria-label="파일과 채널">
+        <section class="side-sec">
+          <h2>파일</h2>
+          <label class="btn primary wide" for="file-input">CSV 열기</label>
+          <input id="file-input" type="file" accept=".csv,text/csv,text/plain" hidden />
+          <p id="file-info" class="file-info" hidden></p>
+          <label class="time-select" hidden>
+            시간 열
+            <select id="time-column"></select>
+          </label>
+        </section>
+        <section id="channel-sec" class="side-sec" hidden>
+          <h2>채널 <span id="channel-count"></span></h2>
+          <div class="bulk">
+            <button id="btn-all" type="button">모두 켜기</button>
+            <button id="btn-none" type="button">모두 끄기</button>
+          </div>
+        </section>
+        <nav id="channels" class="channels" aria-label="채널 선택"></nav>
+      </aside>
+      <main id="chart" class="chart">
+        <p class="empty">CSV 파일을 열면 그래프가 여기에 표시됩니다.<br />두 손가락으로 확대·축소, 한 손가락으로 좌우 이동합니다.</p>
+      </main>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
