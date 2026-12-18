@@ -1,0 +1,153 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', system-ui, sans-serif;
+  color: #111827;
+  background: #ffffff;
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.file-name {
+  color: #4b5563;
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 40vw;
+}
+
+/* 손가락으로 누르기 쉽게 최소 44px 높이 */
+.btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #f9fafb;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+}
+
+.btn:active:not(:disabled) {
+  background: #e5e7eb;
+}
+
+.btn.primary {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+
+.time-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  color: #4b5563;
+}
+
+.time-select[hidden] {
+  display: none;
+}
+
+.time-select select {
+  min-height: 44px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  padding: 0 10px;
+  background: #fff;
+  max-width: 30vw;
+}
+
+.channels {
+  display: flex;
+  gap: 8px;
+  padding: 8px 14px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.channels:empty {
+  display: none;
+}
+
+.chip {
+  --c: #2563eb;
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 2px solid var(--c);
+  background: #fff;
+  color: var(--c);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--c);
+  color: #fff;
+}
+
+.hint {
+  color: #6b7280;
+  font-size: 15px;
+}
+
+.chart {
+  flex: 1;
+  min-height: 0;
+  padding: 8px 8px 0;
+  overflow: hidden;
+}
+
+.empty {
+  margin: 20vh auto 0;
+  text-align: center;
+  color: #6b7280;
+  line-height: 1.7;
+}
+
+.uplot .u-legend {
+  font-size: 14px;
+}

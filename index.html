@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Scurvia CSV 뷰어</title>
+  </head>
+  <body>
+    <header class="toolbar">
+      <label class="btn primary" for="file-input">CSV 열기</label>
+      <input id="file-input" type="file" accept=".csv,text/csv,text/plain" hidden />
+      <span id="file-name" class="file-name">파일을 선택하세요</span>
+      <span class="spacer"></span>
+      <label class="time-select" hidden>
+        시간 열
+        <select id="time-column"></select>
+      </label>
+      <button id="btn-reset" class="btn" type="button" disabled>전체 보기</button>
+      <button id="btn-fit-y" class="btn" type="button" disabled>Y축 맞춤</button>
+    </header>
+    <nav id="channels" class="channels" aria-label="채널 선택"></nav>
+    <main id="chart" class="chart">
+      <p class="empty">CSV 파일을 열면 그래프가 여기에 표시됩니다.<br />두 손가락으로 확대·축소, 한 손가락으로 좌우 이동합니다.</p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

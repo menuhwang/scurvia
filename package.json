@@ -1,0 +1,20 @@
+{
+  "name": "scurvia",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host"
+  },
+  "dependencies": {
+    "papaparse": "^5.7.2",
+    "uplot": "^1.6.32"
+  },
+  "devDependencies": {
+    "@types/papaparse": "^5.5.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}
